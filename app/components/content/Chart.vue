@@ -220,7 +220,8 @@ const csv = computed(() => {
             :cx="pointX(i)"
             :cy="y(value)"
             r="4"
-            :fill="j % 2 ? 'var(--color-background)' : 'currentColor'"
+            :class="{ 'chart-marker-hollow': j % 2 }"
+            fill="currentColor"
             stroke="currentColor"
             stroke-width="2"
           />

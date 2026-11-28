@@ -25,6 +25,7 @@ app/themes/<name>/
 
 ## Rules for any theme
 
+- Keyboard focus wins over every other state: a focused control must stay readable whether it is also hovered, visited or the current page. The default theme ends `components.css` with one rule that guarantees it.
 Accessibility wins over the look (see [docs/principles/accessibility.md](../../docs/principles/accessibility.md)):
 - Body text at least 7:1 contrast, UI boundaries at least 3:1, in light and dark. Write each ratio next to its token.
 - Support `prefers-color-scheme`, `forced-colors` and `prefers-reduced-motion`. Motion only inside `prefers-reduced-motion: no-preference`.
@@ -44,7 +45,9 @@ Components may also read `--color-background`, `--color-text` and `currentColor`
 
 ## Class names components provide (the markup contract)
 
-A theme styles these. Components must keep them; to restyle, change the theme, not the component.
+A theme styles these. Components must keep them; to restyle, change the theme, not the component. The only styles left in components are values that depend on content, such as an embed's aspect ratio.
+
+Order note: on a post, the table of contents comes first in the HTML (a jump list for keyboard and screen-reader users) and is placed beside the text on wide screens with CSS. Keep the reading order sensible if you move it.
 
 | Component | Classes |
 |---|---|
@@ -58,6 +61,7 @@ A theme styles these. Components must keep them; to restyle, change the theme, n
 | `TableOfContents` | `toc` |
 | `BlogPagination` | `pagination` |
 | `SiteFooter` | `site-footer`, `page-width`, `footer-columns`, `footer-legal` |
+| `Chart` | `chart`, `chart-marker-hollow` (give it a `forced-colors` rule: its fill must be `Canvas` there) |
 | Content components | `callout`, `callout-label`, `code-block-header`, `media-placeholder`, `table-scroll`, `link-list` |
 
 ## Adding a theme

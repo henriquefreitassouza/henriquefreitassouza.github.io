@@ -18,7 +18,7 @@ p, ul, ol, dl, figure, table, pre, blockquote, details { margin-block: 0 var(--s
 li + li { margin-block-start: var(--space-1); }
 
 /* Reading column: about 65 characters, whatever the page layout around it. */
-:where(main) :where(p, ul, ol, dl, blockquote, pre, figure, details, .table-scroll, h2, h3, h4, .callout, .code-block) { max-width: var(--measure); }
+:where(main) :where(p, ul, ol, dl, blockquote, pre, figure, details, .table-scroll, h2, h3, h4, .callout) { max-width: var(--measure); }
 
 /* Links. Unvisited, visited, hover, active and keyboard focus each look different, and none relies on colour alone. */
 a {

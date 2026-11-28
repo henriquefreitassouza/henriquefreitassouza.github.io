@@ -134,7 +134,7 @@
 .site-footer { margin-block-start: var(--space-5); background: var(--color-footer-background); color: var(--color-footer-text); }
 .site-footer a { color: var(--color-footer-link); }
 .site-footer a:hover { background: color-mix(in srgb, var(--color-footer-text) 12%, var(--color-footer-background)); }
-.site-footer a:focus-visible { color: var(--color-on-highlight); outline-color: #fff; }
+.site-footer a:focus-visible { color: var(--color-on-highlight); outline-color: var(--color-footer-text); }
 .footer-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--space-3); padding-block: var(--space-4); }
 .footer-columns h2 { margin: 0 0 var(--space-1); font-size: 1.125rem; }
 .footer-columns ul { list-style: none; padding: 0; margin: 0; }
@@ -143,6 +143,19 @@
 .footer-legal { border-block-start: 1px solid var(--color-footer-rule); padding-block: var(--space-2); }
 .footer-legal p { margin: 0; }
 @media (forced-colors: active) { .site-footer { border-block-start: 1px solid CanvasText; } }
+
+/* Keyboard focus is the last word on appearance: whatever hover, visited or current-page rules say, a focused control
+   always shows dark text on the highlight fill (13.1:1) and the outline. Keep this rule last, before forced colours. */
+html body :is(a, button, .button):focus-visible {
+  background: var(--color-highlight);
+  color: var(--color-on-highlight);
+  border-color: var(--color-highlight-border);
+  outline: var(--focus-ring);
+}
+
+/* Chart markers: a hollow marker is filled with the page colour so the line does not show through. */
+.chart-marker-hollow { fill: var(--color-background); }
+@media (forced-colors: active) { .chart-marker-hollow { fill: Canvas; } }
 
 /* Forced colours: the system picks the palette, so links and footer text get no colours of our own. */
 @media (forced-colors: active) {
