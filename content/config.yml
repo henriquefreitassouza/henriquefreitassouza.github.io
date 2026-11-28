@@ -2,7 +2,7 @@
 # Keys under pageDefaults and postDefaults are defaults: a page's own .yml can override any of them.
 
 site:
-  url: https://henriquefreitassouza.github.io
+  url: https://henriquefreitas.com
   name: Henrique Freitas Souza
   defaultLocale: pt-BR
   postsPerPage: 10

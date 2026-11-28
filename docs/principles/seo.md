@@ -48,7 +48,7 @@ The goal: people find the research through search engines and AI assistants, and
      <meta charset="utf-8">
      <title>Página movida</title>
      <meta http-equiv="refresh" content="0; url=/blog/new-slug/">
-     <link rel="canonical" href="https://henriquefreitassouza.github.io/blog/new-slug/">
+     <link rel="canonical" href="https://henriquefreitas.com/blog/new-slug/">
    </head>
    <body>
      <p>Esta página mudou para <a href="/blog/new-slug/">/blog/new-slug/</a>.</p>
