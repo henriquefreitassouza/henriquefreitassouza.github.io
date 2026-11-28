@@ -61,3 +61,7 @@ error:
   allPosts: Ver todas las publicaciones
   generic: Se produjo un error
   home: Ir a la página de inicio
+footer:
+  site: Sitio
+  about: Acerca de este sitio
+  follow: Seguir

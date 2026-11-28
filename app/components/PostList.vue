@@ -16,6 +16,7 @@ const { t, locale } = useI18n()
     <li
       v-for="post in posts"
       :key="post.path"
+      class="post-card"
       :lang="post.locale === locale ? undefined : post.locale"
     >
       <component :is="`h${headingLevel}`">

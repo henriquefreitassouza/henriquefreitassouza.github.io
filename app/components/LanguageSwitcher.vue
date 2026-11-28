@@ -12,8 +12,11 @@ const options = computed(() => locales.value.map((l) => {
 </script>
 
 <template>
-  <nav :aria-label="t('language.label')">
-    <ul class="link-list">
+  <nav
+    class="lang-switcher"
+    :aria-label="t('language.label')"
+  >
+    <ul>
       <li
         v-for="option in options"
         :key="option.code"

@@ -220,7 +220,7 @@ const csv = computed(() => {
             :cx="pointX(i)"
             :cy="y(value)"
             r="4"
-            :fill="j % 2 ? 'Canvas' : 'currentColor'"
+            :fill="j % 2 ? 'var(--color-background)' : 'currentColor'"
             stroke="currentColor"
             stroke-width="2"
           />

@@ -8,22 +8,26 @@ const links = computed(() => useAppConfig().navigation[locale.value]?.main ?? []
 
 <template>
   <header class="site-header">
-    <div>
-      <p>
-        <NuxtLink
-          :to="localePath('/')"
-          class="site-name"
-        >
-          {{ site.name }}
-        </NuxtLink>
-      </p>
-      <nav :aria-label="t('a11y.mainMenu')">
-        <ul class="link-list">
+    <div class="site-header__bar">
+      <NuxtLink
+        :to="localePath('/')"
+        class="site-brand"
+      >
+        {{ site.name }}
+      </NuxtLink>
+      <nav
+        class="site-nav"
+        :aria-label="t('a11y.mainMenu')"
+      >
+        <ul>
           <li
             v-for="link in links"
             :key="link.path"
           >
-            <NuxtLink :to="link.path">
+            <NuxtLink
+              :to="link.path"
+              class="nav-link"
+            >
               {{ link.label }}
             </NuxtLink>
           </li>

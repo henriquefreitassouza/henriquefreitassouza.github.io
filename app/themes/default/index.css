@@ -1,0 +1,5 @@
+/* The "default" theme. Every theme is a folder with an index.css like this one. See ../README.md. */
+@import './fonts.css';
+@import './tokens.css';
+@import './elements.css';
+@import './components.css';

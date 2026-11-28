@@ -6,6 +6,8 @@ site:
   name: Henrique Freitas Souza
   defaultLocale: pt-BR
   postsPerPage: 10
+  # Visual theme: a folder in app/themes/ (see app/themes/README.md). Changing it needs no other edit.
+  theme: default
 
 # The first locale is the default (no URL prefix). The others get /<code>/.
 locales:

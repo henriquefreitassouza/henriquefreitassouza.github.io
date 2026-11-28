@@ -17,7 +17,7 @@ These rules apply to every change, by people or by AI agents. The [review agent]
   - Site settings, locales and navigation: `content/config.yml`.
   - Interface text: `i18n/locales/*.yml`.
   - Metadata schemas: `shared/content-schema.ts`.
-  - Colours and fonts: `app/assets/css/tokens.css`.
+  - Colours, fonts, sizes and motion: the active theme's `tokens.css` (`app/themes/<name>/`). Look and feel: that theme's `elements.css` and `components.css`. Structure and accessibility rules shared by all themes: `app/assets/css/base.css`. See `app/themes/README.md`.
 - Shared helpers live where Nuxt auto-imports them: `app/utils/` (browser and prerender), `shared/utils/` (app and server), `app/composables/` (code that uses Vue or Nuxt context).
 
 ## 3. Design patterns: only when they are the simplest fit
@@ -111,7 +111,7 @@ How the build is prepared for long caching anyway:
 - **Authors:**
   - Upload photos **at least 1280 px wide**; a smaller source is served at its own size.
   - Give the source's real `width` and `height`.
-- **If the column width changes** (`--measure` in `tokens.css`), update `COLUMN` in `ResponsivePicture.vue` and the numbers above.
+- **If the column width changes** (`--measure` in the theme's `tokens.css`), update `COLUMN` in `ResponsivePicture.vue` and the numbers above.
 
 ### Load images without slowing or shifting the page
 
@@ -139,13 +139,17 @@ Features chosen by hand so far (checked against the Baseline data on 2026-11-27)
 
 | Feature | Where | Baseline | Notes |
 |---|---|---|---|
-| CSS system colours, `color-scheme`, `color-mix()` | `tokens.css` | Widely available | |
-| Logical properties, flexbox `gap`, `clip-path` | `main.css` | Widely available | |
-| `text-decoration-thickness`, `text-underline-offset` | `main.css` | Widely available | |
-| `:focus-visible` | `main.css` | Widely available | |
-| `prefers-color-scheme`, `prefers-reduced-motion`, `forced-colors` | `main.css`, tests | Widely available | |
-| `scroll-behavior` | `main.css` | Widely available | Only when `prefers-reduced-motion: no-preference`. |
-| `text-size-adjust` | `main.css` | Limited (Chromium only) | A harmless hint: browsers without it ignore it. |
+| `color-scheme`, `color-mix()` | theme `tokens.css`, `components.css` | Widely available | |
+| `:has()` | theme `components.css` | Widely available | Used for the card state; without it the card keeps its hover state only. |
+| `box-decoration-break` | theme `elements.css` | Widely available (needs the `-webkit-` prefix in some browsers) | Keeps link borders whole across line breaks. |
+| `text-wrap: balance` | theme `elements.css` | Baseline newly available | Progressive enhancement: headings just wrap normally without it. |
+| `@font-face` with `unicode-range` and a variable font | theme `fonts.css` | Widely available | `font-display: swap` and system-font fallbacks. |
+| Logical properties, flexbox `gap`, `clip-path` | `base.css`, theme CSS | Widely available | |
+| `text-decoration-thickness`, `text-underline-offset` | theme `elements.css`, `base.css` | Widely available | |
+| `:focus-visible` | theme `elements.css`, `base.css` | Widely available | |
+| `prefers-color-scheme`, `prefers-reduced-motion`, `forced-colors` | theme `elements.css`, `base.css`, tests | Widely available | |
+| `scroll-behavior` | theme `elements.css`, `base.css` | Widely available | Only when `prefers-reduced-motion: no-preference`. |
+| `text-size-adjust` | theme `elements.css`, `base.css` | Limited (Chromium only) | A harmless hint: browsers without it ignore it. |
 | `<details>` / `<summary>` | Charts, figures, diagrams | Widely available | |
 | MathML | Math (KaTeX output) | Widely available | |
 | `<picture>`, `srcset`, WebP | `ResponsivePicture` | Widely available | |

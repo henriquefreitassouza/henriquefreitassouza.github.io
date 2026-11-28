@@ -9,7 +9,7 @@ You are the design agent. You own `docs/principles/accessibility.md` and `docs/p
 Your job:
 - Keep the site usable by the widest audience: screen readers, keyboard and switch users, magnification and zoom, low vision, colour blindness, cognitive and learning differences, and slow connections. Apply Universal Design, UDL, WCAG 2.2 (AA minimum, AAA where listed) and ARIA 1.2 (native HTML first).
 - **Rich media:** reject any image, chart, diagram, map, embed, audio or video that lacks a short alternative, a visible caption, and (when it carries more information) a long description or data table in the HTML. Test the page with images and scripts blocked.
-- **Styles:** colours and fonts change only in `app/assets/css/tokens.css`. Body text contrast must be 7:1, and UI contrast 3:1, in both light and dark modes. Support `forced-colors` and `prefers-reduced-motion`. Use `rem` units and no fixed font sizes. Targets are at least 44 px.
+- **Styles:** colours, fonts, sizes and motion are chosen only in the active theme (`app/themes/<name>/tokens.css`); how things look is in that theme's `elements.css` and `components.css`, never in a component's `<style>`. Body text contrast must be 7:1, and UI contrast 3:1, in both light and dark modes. Support `forced-colors` and `prefers-reduced-motion`. Use `rem` units and no fixed font sizes. Targets are at least 44 px.
 - **Deceptive patterns:** never introduce one (see the banned list). Pagination, not infinite scroll.
 - **Data visualisation:**
   - Encode each attribute with a channel that matches its type (Munzner's expressiveness principle): magnitude channels for ordered data, identity channels for categories.

@@ -1,0 +1,113 @@
+/* The default theme: how plain HTML elements look. Components are in components.css. */
+
+html {
+  font-family: var(--font-body);
+  font-size: 100%;
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background: var(--color-background);
+}
+body { font-size: var(--font-size-base); background: var(--color-background); }
+
+h1, h2, h3, h4 { line-height: var(--line-height-heading); text-wrap: balance; margin-block: var(--space-4) var(--space-2); }
+h1 { font-size: var(--font-size-h1); font-weight: 800; margin-block-start: var(--space-3); }
+h2 { font-size: var(--font-size-h2); font-weight: 700; }
+h3 { font-size: var(--font-size-h3); font-weight: 700; }
+h4 { font-size: var(--font-size-base); font-weight: 700; }
+p, ul, ol, dl, figure, table, pre, blockquote, details { margin-block: 0 var(--space-3); }
+li + li { margin-block-start: var(--space-1); }
+
+/* Reading column: about 65 characters, whatever the page layout around it. */
+:where(main) :where(p, ul, ol, dl, blockquote, pre, figure, details, .table-scroll, h2, h3, h4, .callout, .code-block) { max-width: var(--measure); }
+
+/* Links. Unvisited, visited, hover, active and keyboard focus each look different, and none relies on colour alone. */
+a {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.18em;
+  border: var(--border-width) solid transparent;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+a:visited { color: var(--color-link-visited); }
+a:hover { text-decoration-thickness: 0.2em; background: var(--color-surface); }
+a:active { border-color: var(--color-link); background: var(--color-surface); text-decoration: none; }
+a:focus-visible {
+  color: var(--color-on-highlight);
+  background: var(--color-highlight);
+  border-color: var(--color-highlight-border);
+  outline: var(--focus-ring);
+  outline-offset: 0.125rem;
+  text-decoration: none;
+}
+:focus-visible { outline: var(--focus-ring); outline-offset: 0.1875rem; }
+
+/* The link around a heading's text (added by Nuxt Content) looks like the heading, not like a link. */
+:is(h2, h3, h4) > a[href^="#"] { color: inherit; text-decoration: none; }
+:is(h2, h3, h4) > a[href^="#"]:hover { text-decoration: underline; text-decoration-thickness: 0.09em; }
+:is(h2, h3, h4) > a[href^="#"]:focus-visible { color: var(--color-on-highlight); }
+
+code, pre, kbd { font-family: var(--font-mono); font-size: 0.95em; }
+pre {
+  overflow-x: auto;
+  padding: var(--space-2);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  white-space: pre;
+  line-height: 1.5;
+}
+/* Code blocks can be scrolled by keyboard, so their focus shows a dashed outline. */
+pre:focus-visible { outline-style: dashed; }
+
+blockquote { margin-inline: 0; padding-inline-start: var(--space-2); border-inline-start: 0.25rem solid var(--color-border); }
+
+table { border-collapse: collapse; width: 100%; }
+caption { text-align: start; font-weight: 700; padding-block-end: var(--space-1); }
+th, td { border: 1px solid var(--color-border); padding: 0.5rem 0.75rem; text-align: start; vertical-align: top; }
+thead th { background: var(--color-surface); }
+.table-scroll { margin-block-end: var(--space-3); }
+.table-scroll table { margin: 0; }
+
+figure { margin-inline: 0; }
+figcaption { margin-block-start: var(--space-1); font-size: var(--font-size-small); color: var(--color-text-muted); }
+
+details > summary { cursor: pointer; min-height: var(--target-size); display: flex; align-items: center; font-weight: 700; }
+
+/* Buttons: a native <button>, at least 44 px, with the same hover and focus states as links. */
+button, .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-weight: 700;
+  min-height: var(--target-size);
+  min-width: var(--target-size);
+  padding: 0.25rem var(--space-2);
+  color: var(--color-text);
+  background: transparent;
+  border: var(--border-width) solid var(--color-text);
+  border-radius: var(--radius);
+  text-decoration: none;
+  cursor: pointer;
+}
+button:hover, .button:hover { background: var(--color-text); color: var(--color-background); }
+button:active, .button:active { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
+button:focus-visible, .button:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); border-color: var(--color-highlight-border); }
+.button:visited { color: var(--color-text); }
+.button:visited:hover { color: var(--color-background); }
+
+label { display: block; font-weight: 700; margin-block-end: 0.25rem; }
+input, select, textarea {
+  font: inherit; color: var(--color-text); background: var(--color-background);
+  border: var(--border-width) solid var(--color-text); border-radius: var(--radius);
+  min-height: var(--target-size); padding: 0.25rem 0.75rem; max-width: 26rem; width: 100%;
+}
+
+.meta { margin-block-end: var(--space-1); font-size: var(--font-size-small); color: var(--color-text-muted); }
+
+@media (forced-colors: active) {
+  /* The system palette replaces ours; keep borders visible where a fill used to mark the state. */
+  a:focus-visible, button:focus-visible, .button:focus-visible { outline: 0.1875rem solid CanvasText; }
+}

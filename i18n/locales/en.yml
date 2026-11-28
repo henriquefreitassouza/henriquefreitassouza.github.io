@@ -61,3 +61,7 @@ error:
   allPosts: See all posts
   generic: Something went wrong
   home: Go to the home page
+footer:
+  site: Site
+  about: About this site
+  follow: Follow

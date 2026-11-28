@@ -1,28 +1,61 @@
 <script setup lang="ts">
 const { t, locale } = useI18n()
+const localePath = useLocalePath()
 const site = useSiteConfig()
-const links = computed(() => useAppConfig().navigation[locale.value]?.footer ?? [])
+const nav = computed(() => useAppConfig().navigation[locale.value])
 </script>
 
 <template>
   <footer class="site-footer">
-    <div>
-      <nav :aria-label="t('a11y.footerMenu')">
-        <ul class="link-list">
-          <li
-            v-for="link in links"
-            :key="link.path"
-          >
-            <NuxtLink :to="link.path">
-              {{ link.label }}
-            </NuxtLink>
-          </li>
+    <div class="page-width footer-columns">
+      <div>
+        <h2>{{ t('footer.site') }}</h2>
+        <nav :aria-label="t('footer.site')">
+          <ul>
+            <li>
+              <NuxtLink :to="localePath('/')">
+                {{ t('a11y.home') }}
+              </NuxtLink>
+            </li>
+            <li
+              v-for="link in nav?.main ?? []"
+              :key="link.path"
+            >
+              <NuxtLink :to="link.path">
+                {{ link.label }}
+              </NuxtLink>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div>
+        <h2>{{ t('footer.about') }}</h2>
+        <nav :aria-label="t('a11y.footerMenu')">
+          <ul>
+            <li
+              v-for="link in nav?.footer ?? []"
+              :key="link.path"
+            >
+              <NuxtLink :to="link.path">
+                {{ link.label }}
+              </NuxtLink>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div>
+        <h2>{{ t('footer.follow') }}</h2>
+        <ul>
           <li>
             <a :href="`/feed/${locale}.xml`">{{ t('blog.feed') }}</a>
           </li>
         </ul>
-      </nav>
-      <p>© {{ new Date().getFullYear() }} {{ site.name }}</p>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p class="page-width">
+        © {{ new Date().getFullYear() }} {{ site.name }}
+      </p>
     </div>
   </footer>
 </template>
