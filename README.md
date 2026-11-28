@@ -1,6 +1,6 @@
 # Educação e tecnologia no Brasil
 
-An academic blog about education and technology in Brazilian schools, with posts in Portuguese, English and Spanish. It is published at **https://henriquefreitassouza.github.io**.
+An academic blog about education and technology in Brazilian schools, with posts in Portuguese, English and Spanish. It is published at **https://henriquefreitas.com**.
 
 - **Nuxt 4 + Nuxt Content**, generated as a static site and deployed to GitHub Pages by GitHub Actions.
 - **Content is separate from code.** Each page is a `.md` file (text) next to a `.yml` file (metadata) in `content/`.

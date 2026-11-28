@@ -4,7 +4,7 @@ Instructions for any AI agent working on this repository (Claude Code, Codex, Co
 
 ## Project
 
-An academic, trilingual (pt-BR default, en, es) blog on education and technology in Brazil, built with Nuxt 4 + Nuxt Content and published as a static site on GitHub Pages (`https://henriquefreitassouza.github.io`).
+An academic, trilingual (pt-BR default, en, es) blog on education and technology in Brazil, built with Nuxt 4 + Nuxt Content and published as a static site on GitHub Pages (`https://henriquefreitas.com`).
 
 ## Non-negotiables
 
