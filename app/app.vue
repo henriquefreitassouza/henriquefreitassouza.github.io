@@ -1,10 +1,11 @@
 <script setup lang="ts">
 const { t, locale } = useI18n()
 const site = useSiteConfig()
+const { theme } = useRuntimeConfig().public
 const alternates = await useAlternates()
 
 useHead({
-  htmlAttrs: { lang: locale },
+  htmlAttrs: { 'lang': locale, 'data-theme': theme },
   link: [{ rel: 'alternate', type: 'application/rss+xml', title: `${site.name} (RSS)`, href: `/feed/${locale.value}.xml` }],
 })
 

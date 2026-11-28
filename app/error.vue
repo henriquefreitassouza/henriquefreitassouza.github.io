@@ -31,7 +31,7 @@ const description = notFound ? t('error.notFoundHelp') : t('error.generic')
 usePageHead({ title, description, noindex: true })
 // @nuxtjs/seo leaves og:url as `false` on error pages, which unhead reports; give it the requested address.
 useSeoMeta({ ogUrl: `${site.url}${useRoute().path}` })
-useHead({ htmlAttrs: { lang: locale } })
+useHead({ htmlAttrs: { 'lang': locale, 'data-theme': useRuntimeConfig().public.theme } })
 </script>
 
 <template>

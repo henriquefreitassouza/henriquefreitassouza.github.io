@@ -1,0 +1,71 @@
+/*
+  Design tokens of the default theme: the only place where colours, fonts, sizes and motion are chosen.
+  Rules (docs/principles/information-design.md): body text at 7:1 contrast or more, UI boundaries at
+  3:1 or more, in light and dark. Contrast ratios (WCAG relative luminance) are noted per pair.
+*/
+:root {
+  color-scheme: light dark;
+
+  /* Type */
+  --font-body: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Noto Sans Mono", Menlo, Consolas, monospace;
+  --font-size-base: 1.125rem;
+  --font-size-small: 1rem;
+  --font-size-h1: clamp(2.25rem, 6vw, 3.5rem);
+  --font-size-h2: 1.75rem;
+  --font-size-h3: 1.375rem;
+  --line-height: 1.6;
+  --line-height-heading: 1.2;
+
+  /* Colour, light. Contrast is on --color-background unless noted. */
+  --color-background: #faf7f2;
+  --color-surface: #f0ebe2;             /* text on it: 15.6:1 */
+  --color-text: #16130f;                /* 17.3:1 */
+  --color-text-muted: #4a443b;          /* 9.0:1 */
+  --color-link: #0a3c8c;                /* 9.6:1 */
+  --color-link-visited: #5b2a86;        /* 9.3:1 */
+  --color-accent: #a31515;              /* 7.4:1; large text, borders and buttons only */
+  --color-on-accent: #fff;              /* 7.9:1 on the accent */
+  --color-border: #6b6459;              /* 5.5:1 */
+  --color-focus: #16130f;               /* 17.3:1 */
+  --color-highlight: #ffd60a;           /* hover and focus fill; --color-on-highlight on it: 13.1:1 */
+  --color-on-highlight: #16130f;
+  --color-highlight-border: #b45309;    /* 4.7:1 on the background */
+  --color-footer-background: #0b1f4d;
+  --color-footer-text: #fff;            /* 15.9:1 */
+  --color-footer-link: #bbd3ff;         /* 10.5:1 */
+  --color-footer-rule: #5c6f9e;
+
+  /* Space and size. 1 unit = 1 rem, so everything follows the reader's text size. */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --measure: 40rem;                     /* text column; 640 px at the default size (see ResponsivePicture.vue) */
+  --page-width: 68rem;
+  --target-size: 2.75rem;               /* 44 px (WCAG 2.5.5) */
+  --border-width: 2px;
+  --focus-ring: 0.1875rem solid var(--color-focus);
+  --radius: 3px;
+
+  /* Motion. Used only inside prefers-reduced-motion: no-preference. */
+  --motion-duration: 0.9s;
+  --motion-easing: ease-out;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #14120f;
+    --color-surface: #221f1a;           /* text on it: 14.6:1 */
+    --color-text: #f5f1ea;              /* 16.6:1 */
+    --color-text-muted: #cfc8bb;        /* 11.3:1 */
+    --color-link: #a9c8ff;              /* 11.0:1 */
+    --color-link-visited: #d3b8f5;      /* 10.6:1 */
+    --color-accent: #ff9a8f;            /* 9.1:1 */
+    --color-on-accent: #14120f;
+    --color-border: #968e80;            /* 5.8:1 */
+    --color-focus: #f5f1ea;
+    --color-highlight-border: #ffb454;
+  }
+}

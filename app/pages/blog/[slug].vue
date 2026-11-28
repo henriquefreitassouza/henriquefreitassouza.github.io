@@ -21,7 +21,7 @@ useSchemaOrg([defineArticle({
 <template>
   <article>
     <SiteBreadcrumbs :items="[{ label: t('a11y.home'), to: localePath('/') }, { label: 'Blog', to: localePath('/blog') }, { label: post.title }]" />
-    <header>
+    <header class="post-header">
       <p v-if="post.draft">
         <strong>{{ t('post.draft') }}</strong>
       </p>
@@ -38,56 +38,71 @@ useSchemaOrg([defineArticle({
       </p>
       <ul
         v-if="post.tags?.length"
-        class="link-list"
+        class="chip-list"
         :aria-label="t('post.tags')"
       >
         <li
           v-for="tag in post.tags"
           :key="tag"
         >
-          <NuxtLink :to="localePath(`/blog/tag/${slugify(tag)}`)">
+          <NuxtLink
+            :to="localePath(`/blog/tag/${slugify(tag)}`)"
+            class="chip"
+          >
             {{ tag }}
           </NuxtLink>
         </li>
       </ul>
     </header>
 
-    <section aria-labelledby="abstract-heading">
-      <h2 id="abstract-heading">
-        {{ t('post.abstract') }}
-      </h2>
-      <p>{{ post.abstract }}</p>
-    </section>
-    <section aria-labelledby="plain-summary-heading">
-      <h2 id="plain-summary-heading">
-        {{ t('post.plainLanguageSummary') }}
-      </h2>
-      <p>{{ post.plainLanguageSummary }}</p>
-    </section>
+    <div class="post-layout">
+      <div class="post-layout__aside">
+        <TableOfContents
+          v-if="(post.body.toc?.links.length ?? 0) >= 3"
+          :links="post.body.toc!.links"
+        />
+      </div>
+      <div class="post-layout__body">
+        <section
+          class="summary-box"
+          aria-labelledby="abstract-heading"
+        >
+          <h2 id="abstract-heading">
+            {{ t('post.abstract') }}
+          </h2>
+          <p>{{ post.abstract }}</p>
+        </section>
+        <section
+          class="summary-box"
+          aria-labelledby="plain-summary-heading"
+        >
+          <h2 id="plain-summary-heading">
+            {{ t('post.plainLanguageSummary') }}
+          </h2>
+          <p>{{ post.plainLanguageSummary }}</p>
+        </section>
 
-    <TableOfContents
-      v-if="(post.body.toc?.links.length ?? 0) >= 3"
-      :links="post.body.toc!.links"
-    />
-    <ContentRenderer :value="post" />
+        <ContentRenderer :value="post" />
 
-    <section
-      v-if="post.bibliography"
-      aria-labelledby="references-heading"
-    >
-      <h2 id="references-heading">
-        {{ t('post.references') }}
-      </h2>
-      <!-- HTML built by citation-js at build time from the post's own .yml; no visitor input reaches it. -->
-      <!-- eslint-disable-next-line vue/no-v-html -->
-      <div v-html="post.bibliography" />
-    </section>
-    <section aria-labelledby="how-to-cite-heading">
-      <h2 id="how-to-cite-heading">
-        {{ t('post.howToCite') }}
-      </h2>
-      <!-- eslint-disable-next-line vue/no-v-html -->
-      <div v-html="post.howToCite" />
-    </section>
+        <section
+          v-if="post.bibliography"
+          aria-labelledby="references-heading"
+        >
+          <h2 id="references-heading">
+            {{ t('post.references') }}
+          </h2>
+          <!-- HTML built by citation-js at build time from the post's own .yml; no visitor input reaches it. -->
+          <!-- eslint-disable-next-line vue/no-v-html -->
+          <div v-html="post.bibliography" />
+        </section>
+        <section aria-labelledby="how-to-cite-heading">
+          <h2 id="how-to-cite-heading">
+            {{ t('post.howToCite') }}
+          </h2>
+          <!-- eslint-disable-next-line vue/no-v-html -->
+          <div v-html="post.howToCite" />
+        </section>
+      </div>
+    </div>
   </article>
 </template>

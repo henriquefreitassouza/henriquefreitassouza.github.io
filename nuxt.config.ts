@@ -1,7 +1,9 @@
+import { existsSync } from 'node:fs'
 import { readSiteConfig } from './modules/content-pipeline/pipeline'
 
 // Site-wide settings live in content/config.yml so authors never need to touch code.
 const { site, locales, navigation } = readSiteConfig('./content/config.yml')
+if (!existsSync(`./app/themes/${site.theme}/index.css`)) throw new Error(`[theme] content/config.yml sets theme "${site.theme}", but app/themes/${site.theme}/index.css does not exist.`)
 const prefixOf = (code: string) => code === site.defaultLocale ? '' : `/${code}`
 
 export default defineNuxtConfig({
@@ -15,7 +17,8 @@ export default defineNuxtConfig({
     },
   },
 
-  css: ['~/assets/css/tokens.css', '~/assets/css/main.css'],
+  // base.css has no visual identity; the active theme (content/config.yml → site.theme) provides all of it.
+  css: ['~/assets/css/base.css', `~/themes/${site.theme}/index.css`],
 
   site: { url: site.url, name: site.name, defaultLocale: site.defaultLocale, trailingSlash: true },
 
@@ -33,7 +36,7 @@ export default defineNuxtConfig({
   },
   appConfig: { navigation },
   runtimeConfig: {
-    public: { includeDrafts: process.env.INCLUDE_DRAFTS === '1', postsPerPage: site.postsPerPage },
+    public: { theme: site.theme, includeDrafts: process.env.INCLUDE_DRAFTS === '1', postsPerPage: site.postsPerPage },
   },
 
   // - Links keep the trailing slash GitHub Pages serves, and prefetch the next page only when the

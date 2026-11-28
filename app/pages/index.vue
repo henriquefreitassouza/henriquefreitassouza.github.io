@@ -9,8 +9,10 @@ const { data: latest } = await useAsyncData(`latest:${locale.value}`, () =>
 
 <template>
   <div>
-    <h1>{{ page.title }}</h1>
-    <ContentRenderer :value="page" />
+    <div class="hero">
+      <h1>{{ page.title }}</h1>
+      <ContentRenderer :value="page" />
+    </div>
     <section aria-labelledby="latest-heading">
       <h2 id="latest-heading">
         {{ t('blog.latest') }}

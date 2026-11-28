@@ -7,7 +7,7 @@ import { formatHowToCite, renderCitations, type CslItem } from './citations'
 
 type NavLink = { label: string, path: string }
 export type SiteConfig = {
-  site: { url: string, name: string, defaultLocale: string, postsPerPage: number }
+  site: { url: string, name: string, defaultLocale: string, postsPerPage: number, theme: string }
   locales: { code: string, name: string }[]
   navigation: Record<string, { main: NavLink[], footer: NavLink[] }>
   pageDefaults: Record<string, unknown>

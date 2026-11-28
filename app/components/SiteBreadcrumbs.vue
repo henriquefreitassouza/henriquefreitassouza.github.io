@@ -7,8 +7,11 @@ useSchemaOrg([defineBreadcrumb({ itemListElement: props.items.map(item => ({ nam
 </script>
 
 <template>
-  <nav :aria-label="t('a11y.breadcrumb')">
-    <ol class="link-list">
+  <nav
+    class="breadcrumbs"
+    :aria-label="t('a11y.breadcrumb')"
+  >
+    <ol>
       <li
         v-for="item in items"
         :key="item.label"

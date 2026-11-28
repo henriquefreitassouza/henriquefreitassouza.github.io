@@ -2,16 +2,17 @@
 
 This document builds on the [accessibility principles](accessibility.md). Every rule here must pass those first.
 
-## Current baseline (v1): text first
+## Visual identity: themes
 
-v1 has no visual identity yet: no brand colours, no theme, no web fonts and no decorative images. It uses:
-- **The system font stack**, so the reader's own fonts and settings apply.
-- **CSS system colours** (`Canvas`, `CanvasText`, `LinkText`…), which follow light, dark and high-contrast modes automatically.
-- **One readable column** (about 70 characters), left-aligned text, a line height of 1.6, and underlined links.
+The look of the site is a **theme**: a folder in `app/themes/<name>/` chosen by `site.theme` in `content/config.yml`. Components carry class names and no visual rules, so a theme can restyle them (and their layout and motion) without any change to Vue files or content. See [app/themes/README.md](../../app/themes/README.md).
 
-A future visual identity changes only `app/assets/css/tokens.css`, and must meet every rule below.
+The `default` theme uses:
+- **One typeface family:** Atkinson Hyperlegible Next (variable, three files), self-hosted, with system fonts as fallback.
+- **A warm off-white and near-black palette** with a blue for links, a red accent used sparingly, and a navy footer. Every pair and its contrast ratio is written next to its token in `tokens.css`.
+- **One reading column** (about 65 characters), left-aligned text, a line height of 1.6, large text (1.125rem), and underlined links.
+- Link and control states that are all different: unvisited, visited, hover, active and keyboard focus.
 
-## Rules for any future theme, font or colour
+## Rules for every theme, font and colour
 
 - **Body text contrast of at least 7:1** in light and dark modes. Large text, icons and component boundaries: at least 3:1.
 - **Follow `prefers-color-scheme`** and keep working under `forced-colors`.

@@ -10,9 +10,10 @@ const pages = computed(() => Array.from({ length: props.totalPages }, (_, i) => 
 <template>
   <nav
     v-if="totalPages > 1"
+    class="pagination"
     :aria-label="t('pagination.label')"
   >
-    <ul class="link-list">
+    <ul>
       <li v-if="page > 1">
         <NuxtLink
           :to="pathOf(page - 1)"
