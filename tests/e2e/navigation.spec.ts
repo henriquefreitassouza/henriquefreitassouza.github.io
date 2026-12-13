@@ -97,3 +97,24 @@ test('pages load and hydrate without console errors or warnings', async ({ page 
   }
   expect(errors).toEqual([])
 })
+
+test('the reader can switch between light and dark, and the choice persists', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.goto('/')
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor)
+  const light = await background()
+  await page.getByRole('radio', { name: 'Escura' }).check()
+  expect(await background()).not.toBe(light)
+  await page.reload()
+  await expect(page.getByRole('radio', { name: 'Escura' })).toBeChecked()
+  await page.getByRole('radio', { name: /Automática/ }).check()
+  expect(await background()).toBe(light)
+})
+
+test('each language serves its own RSS feed', async ({ request }) => {
+  for (const [code, word] of [['pt-BR', 'Pesquisas'], ['en', 'Research'], ['es', 'Investigaciones']] as const) {
+    const xml = await (await request.get(`/feed/${code}.xml`)).text()
+    expect(xml).toContain(`<language>${code}</language>`)
+    expect(xml).toContain(word)
+  }
+})

@@ -54,8 +54,25 @@
   --motion-easing: ease-out;
 }
 
+/* Dark palette. The reader's choice (data-color-scheme on <html>, set by ColorSchemeSwitcher) wins over the system
+   setting; with no choice ("auto"), the system setting decides. The two blocks hold the same values. */
+:root[data-color-scheme="light"] { color-scheme: light; }
+:root[data-color-scheme="dark"] {
+  color-scheme: dark;
+  --color-background: #14120f;
+  --color-surface: #221f1a;           /* text on it: 14.6:1 */
+  --color-text: #f5f1ea;              /* 16.6:1 */
+  --color-text-muted: #cfc8bb;        /* 11.3:1 */
+  --color-link: #a9c8ff;              /* 11.0:1 */
+  --color-link-visited: #d3b8f5;      /* 10.6:1 */
+  --color-accent: #ff9a8f;            /* 9.1:1 */
+  --color-on-accent: #14120f;
+  --color-border: #968e80;            /* 5.8:1 */
+  --color-focus: #f5f1ea;
+  --color-highlight-border: #ffb454;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-color-scheme="light"]) {
     --color-background: #14120f;
     --color-surface: #221f1a;           /* text on it: 14.6:1 */
     --color-text: #f5f1ea;              /* 16.6:1 */

@@ -24,9 +24,10 @@ img, svg, video, iframe { max-width: 100%; height: auto; }
 
 .table-scroll { overflow-x: auto; }
 
-/* Code highlighting follows the reader's light/dark setting (the theme pair is set in nuxt.config.ts). */
+/* Code highlighting follows the reader's light/dark choice, or the system setting when there is none (the theme pair is set in nuxt.config.ts). */
+:root[data-color-scheme="dark"] .shiki span { color: var(--shiki-dark) !important; }
 @media (prefers-color-scheme: dark) {
-  .shiki span { color: var(--shiki-dark) !important; }
+  :root:not([data-color-scheme="light"]) .shiki span { color: var(--shiki-dark) !important; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

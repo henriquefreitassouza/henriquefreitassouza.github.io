@@ -32,7 +32,8 @@ onBeforeUnmount(() => observer?.disconnect())
 async function renderDiagram() {
   try {
     const { default: mermaid } = await import('mermaid')
-    const dark = matchMedia('(prefers-color-scheme: dark)').matches
+    const choice = document.documentElement.dataset.colorScheme
+    const dark = choice ? choice === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
     mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: dark ? 'dark' : 'neutral' })
     const { svg } = await mermaid.render(renderId, props.code ?? '')
     // The reader may have left the page while Mermaid loaded.

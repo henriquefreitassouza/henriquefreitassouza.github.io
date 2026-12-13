@@ -65,3 +65,9 @@ footer:
   site: Sitio
   about: Acerca de este sitio
   follow: Seguir
+colorScheme:
+  heading: Apariencia
+  legend: Colores del sitio
+  auto: Automático (ajuste del dispositivo)
+  light: Claro
+  dark: Oscuro

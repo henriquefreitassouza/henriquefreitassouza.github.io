@@ -14,6 +14,8 @@ export default defineNuxtConfig({
       // TDMRep: text and data mining rights are reserved (a legal opt-out of AI training in the EU).
       meta: [{ name: 'tdm-reservation', content: '1' }],
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+      // Applies the saved light/dark choice (ColorSchemeSwitcher) before the first paint, so the page does not flash the other palette.
+      script: [{ innerHTML: `try{var c=localStorage.getItem('color-scheme');if(c==='light'||c==='dark')document.documentElement.dataset.colorScheme=c}catch(e){}`, tagPriority: 'critical' }],
     },
   },
 

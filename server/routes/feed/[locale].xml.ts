@@ -4,7 +4,8 @@ import { queryCollection } from '@nuxt/content/server'
 const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 export default defineEventHandler(async (event) => {
-  const locale = getRouterParam(event, 'locale') ?? ''
+  // The route param is empty for a "[locale].xml" file name, so the locale is read from the URL.
+  const locale = getRequestURL(event).pathname.match(/\/feed\/([^/]+)\.xml$/)?.[1] ?? ''
   const site = getSiteConfig(event)
   const homePath = locale === site.defaultLocale ? '/' : `/${locale}`
   const home = await queryCollection(event, 'pages').path(homePath).first()

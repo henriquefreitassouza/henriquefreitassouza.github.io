@@ -65,3 +65,9 @@ footer:
   site: Site
   about: About this site
   follow: Follow
+colorScheme:
+  heading: Appearance
+  legend: Site colours
+  auto: Automatic (device setting)
+  light: Light
+  dark: Dark

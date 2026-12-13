@@ -51,6 +51,10 @@ const nav = computed(() => useAppConfig().navigation[locale.value])
           </li>
         </ul>
       </div>
+      <div>
+        <h2>{{ t('colorScheme.heading') }}</h2>
+        <ColorSchemeSwitcher />
+      </div>
     </div>
     <div class="footer-legal">
       <p class="page-width">
