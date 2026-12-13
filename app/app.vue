@@ -22,12 +22,12 @@ useNuxtApp().hook('page:finish', () => {
     href="#main"
   >{{ t('a11y.skipToContent') }}</a>
   <NuxtRouteAnnouncer />
-  <SiteHeader :alternates="alternates" />
+  <SiteHeader />
   <main
     id="main"
     tabindex="-1"
   >
     <NuxtPage />
   </main>
-  <SiteFooter />
+  <SiteFooter :alternates="alternates" />
 </template>

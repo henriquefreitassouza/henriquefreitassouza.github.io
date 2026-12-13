@@ -52,7 +52,7 @@ Order note: on a post, the table of contents comes first in the HTML (a jump lis
 | Component | Classes |
 |---|---|
 | `app.vue`, `error.vue` | `skip-link` |
-| `SiteHeader` | `site-header`, `site-header__bar`, `site-brand`, `site-nav`, `nav-link` |
+| `SiteHeader` | `site-header`, `site-header__bar`, `site-brand`, `site-nav`, `nav-link`, `menu-toggle` (`aria-expanded`; the menu is `.site-nav[data-open]` below 48rem) |
 | `LanguageSwitcher` | `lang-switcher` |
 | `SiteBreadcrumbs` | `breadcrumbs` |
 | Home page | `hero` |
