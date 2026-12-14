@@ -97,3 +97,44 @@ test('pages load and hydrate without console errors or warnings', async ({ page 
   }
   expect(errors).toEqual([])
 })
+
+test('on a narrow screen the main links open from a Menu button, by click only', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 700 })
+  await page.goto('/')
+  const button = page.getByRole('button', { name: 'Menu' })
+  const menu = page.getByRole('navigation', { name: 'Menu principal' })
+  await expect(menu).toBeHidden()
+  await expect(button).toHaveAttribute('aria-expanded', 'false')
+  await button.hover()
+  await expect(menu).toBeHidden()
+  await button.click()
+  await expect(button).toHaveAttribute('aria-expanded', 'true')
+  await expect(menu.getByRole('link', { name: 'Blog' })).toBeVisible()
+  await expect(menu.getByRole('link', { name: 'Sobre' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(menu).toBeHidden()
+  await expect(button).toBeFocused()
+})
+
+test('on a wide screen the main links stay in the header with no Menu button', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/')
+  await expect(page.getByRole('button', { name: 'Menu' })).toBeHidden()
+  await expect(page.getByRole('navigation', { name: 'Menu principal' })).toBeVisible()
+})
+
+test('the language switcher lives in the footer under "Idiomas"', async ({ page }) => {
+  await page.goto('/')
+  const footer = page.getByRole('contentinfo')
+  await expect(footer.getByRole('heading', { name: 'Idiomas' })).toBeVisible()
+  await expect(footer.getByRole('navigation', { name: 'Idioma' })).toBeVisible()
+  await expect(page.getByRole('banner').getByRole('navigation', { name: 'Idioma' })).toHaveCount(0)
+})
+
+test('each language serves its own RSS feed', async ({ request }) => {
+  for (const [code, word] of [['pt-BR', 'Pesquisas'], ['en', 'Research'], ['es', 'Investigaciones']] as const) {
+    const xml = await (await request.get(`/feed/${code}.xml`)).text()
+    expect(xml).toContain(`<language>${code}</language>`)
+    expect(xml).toContain(word)
+  }
+})

@@ -24,22 +24,44 @@
   box-shadow: 0 0 0 0.375rem var(--color-text);
 }
 
-/* Header */
+/* Header: the brand and the main links share one row on wide screens. Below 48rem the links move into a menu that
+   a button opens by click (see SiteHeader.vue); the menu then fills a full-width row under the brand. */
 .site-header { border-block-end: 1px solid var(--color-border); }
 .site-header__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-3); padding-block: var(--space-1); }
 .site-brand { display: inline-flex; align-items: center; min-height: var(--target-size); font-size: 1.25rem; font-weight: 800; color: var(--color-text); text-decoration: none; }
 .site-brand:visited { color: var(--color-text); }
-.site-nav ul, .lang-switcher ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1); }
-.site-nav li, .lang-switcher li { margin: 0; }
-.nav-link, .lang-switcher a, .lang-switcher [aria-current] {
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.site-nav li { margin: 0; }
+.nav-link, .menu-toggle {
   display: inline-flex; gap: 0.25rem; flex-wrap: wrap; align-items: center; min-height: var(--target-size); min-width: var(--target-size);
-  padding: 0.25rem var(--space-2); font-weight: 700; color: var(--color-text); text-decoration: none; border-radius: var(--radius);
+  padding: 0.25rem var(--space-2); font: inherit; font-weight: 700; color: var(--color-text); background: transparent;
+  border: var(--border-width) solid transparent; text-decoration: none; border-radius: var(--radius); cursor: pointer;
 }
-.nav-link:visited, .lang-switcher a:visited { color: var(--color-text); }
-.nav-link:hover, .lang-switcher a:hover { background: var(--color-surface); border-color: var(--color-border); text-decoration: none; }
-.nav-link:focus-visible, .lang-switcher a:focus-visible { color: var(--color-on-highlight); }
+.nav-link:visited, .menu-toggle:visited { color: var(--color-text); }
+.nav-link:hover, .menu-toggle:hover { background: var(--color-surface); border-color: var(--color-border); text-decoration: none; }
+.nav-link:focus-visible { color: var(--color-on-highlight); }
 .nav-link[aria-current="page"] { border-block-end: 0.25rem solid var(--color-accent); border-radius: 0; }
-.lang-switcher [aria-current] { border: var(--border-width) solid var(--color-border); }
+.menu-toggle[aria-expanded="true"] { background: var(--color-surface); border-block-end: 0.375rem solid var(--color-accent); border-radius: 0; }
+.menu-toggle::after { content: ""; width: 0.5rem; height: 0.5rem; margin-inline-start: 0.25rem; border-inline-end: 0.125rem solid currentColor; border-block-end: 0.125rem solid currentColor; transform: translateY(-0.125rem) rotate(45deg); }
+.menu-toggle[aria-expanded="true"]::after { transform: translateY(0.125rem) rotate(-135deg); }
+a.menu-toggle::after { content: none; }
+@media (max-width: 47.99rem) {
+  .site-nav { display: none; flex: 0 0 100%; order: 3; margin-inline: calc(var(--space-2) * -1); padding: var(--space-2); background: var(--color-surface); border-block-start: 1px solid var(--color-border); }
+  .site-nav[data-open] { display: block; }
+  .site-nav ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+  .nav-link { display: flex; }
+}
+@media (min-width: 48rem) { .menu-toggle { display: none; } }
+@media (prefers-reduced-motion: no-preference) { .menu-toggle::after { transition: transform var(--motion-duration) var(--motion-easing); } }
+
+/* Language switcher: lives in the footer and takes its list (one language per line) and link formatting from
+   .footer-columns. Only the current language, which is not a link, needs a rule so it lines up with the links:
+   bold, with the same underline as the other footer links, drawn on the text so nothing sits between text and line. */
+.lang-switcher [aria-current] { display: inline-flex; align-items: center; min-height: var(--target-size); border: var(--border-width) solid transparent; } /* the same invisible border every link has (elements.css), so the text lines up */
+.lang-switcher [aria-current] strong { text-decoration: underline; text-decoration-thickness: 0.09em; text-underline-offset: 0.18em; }
+
+/* Icons (Lucide, inline SVG): sized to the text, drawn in the text colour. See docs/principles/information-design.md. */
+.icon { inline-size: 1.25em; block-size: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Hero: a large opening section on the home page. The accent bar grows once on load, only when motion is allowed. */
 .hero { padding-block: var(--space-4) var(--space-3); }
@@ -159,6 +181,6 @@ html body :is(a, button, .button):focus-visible {
 
 /* Forced colours: the system picks the palette, so links and footer text get no colours of our own. */
 @media (forced-colors: active) {
-  .site-footer a, .nav-link, .site-brand, .chip, .lang-switcher a, .pagination a { color: LinkText; }
-  .site-footer a:visited, .nav-link:visited, .site-brand:visited, .chip:visited, .lang-switcher a:visited, .pagination a:visited { color: VisitedText; }
+  .site-footer a, .nav-link, .menu-toggle, .site-brand, .chip, .lang-switcher a, .pagination a { color: LinkText; }
+  .site-footer a:visited, .nav-link:visited, .menu-toggle:visited, .site-brand:visited, .chip:visited, .lang-switcher a:visited, .pagination a:visited { color: VisitedText; }
 }

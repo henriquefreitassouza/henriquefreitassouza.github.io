@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// Not given on the 404 page, which already offers all three languages.
+defineProps<{ alternates?: Alternate[] }>()
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const site = useSiteConfig()
@@ -10,7 +12,10 @@ const nav = computed(() => useAppConfig().navigation[locale.value])
     <div class="page-width footer-columns">
       <div>
         <h2>{{ t('footer.site') }}</h2>
-        <nav :aria-label="t('footer.site')">
+        <nav
+          id="footer-site"
+          :aria-label="t('footer.site')"
+        >
           <ul>
             <li>
               <NuxtLink :to="localePath('/')">
@@ -42,6 +47,10 @@ const nav = computed(() => useAppConfig().navigation[locale.value])
             </li>
           </ul>
         </nav>
+      </div>
+      <div v-if="alternates">
+        <h2>{{ t('footer.languages') }}</h2>
+        <LanguageSwitcher :alternates="alternates" />
       </div>
       <div>
         <h2>{{ t('footer.follow') }}</h2>

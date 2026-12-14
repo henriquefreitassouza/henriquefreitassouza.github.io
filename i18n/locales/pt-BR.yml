@@ -3,6 +3,7 @@ a11y:
   home: Início
   skipToContent: Pular para o conteúdo
   mainMenu: Menu principal
+  menu: Menu
   footerMenu: Links institucionais
   breadcrumb: Você está aqui
 language:
@@ -63,5 +64,6 @@ error:
   home: Ir para a página inicial
 footer:
   site: Site
+  languages: Idiomas
   about: Sobre este site
   follow: Acompanhe

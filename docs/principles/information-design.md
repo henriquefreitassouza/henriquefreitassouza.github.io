@@ -21,6 +21,18 @@ The `default` theme uses:
 - **Motion** only where `prefers-reduced-motion: no-preference` applies. Anything that moves for more than 5 seconds has a pause control (WCAG 2.2.2).
 - **No text inside images**, except in charts and diagrams that have their text alternatives.
 
+## Icons
+
+- **Lucide** ([lucide.dev](https://lucide.dev/)) is the only icon set. Icons are inline SVG, copied into the component that uses them (or imported from a package that is bundled at build time). No icon font, no CDN, no request at runtime.
+- Style: the `.icon` class in `components.css` (24 px grid, 2 px stroke, `currentColor`, sized in `em`), so icons follow the text colour in light, dark and forced-colours modes.
+- An icon never carries meaning alone. Next to visible text it is decorative: `aria-hidden="true"` and `focusable="false"`. If it is the only content of a link or button, give the control a text name (visually hidden text or `aria-label`), not the SVG. Follow the [Lucide accessibility guide](https://lucide.dev/how-to/accessibility).
+- Icon-only controls still have a target of at least 44 × 44 px (see `--target-size`) and 3:1 contrast.
+
+## Footer links
+
+- Links in the footer use the footer link colour with the standard link underline, and have the same hover, focus and active states as every other link (see `elements.css`).
+- The **current language** in the language switcher is not a link. It is shown in bold with the same underline as the other footer links, drawn on the text (no border or padding between the text and the line). It keeps the same 2px transparent border every link has, so its text lines up with the links above and below it. It is marked with `aria-current="true"`. The main menu's current page uses a thicker accent bar instead; the footer does not copy it.
+
 ## Layout and reading
 
 - Content comes first. Navigation stays short (a few links in the header, institutional links in the footer).

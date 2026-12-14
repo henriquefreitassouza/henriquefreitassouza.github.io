@@ -39,7 +39,7 @@ useHead({ htmlAttrs: { 'lang': locale, 'data-theme': useRuntimeConfig().public.t
     class="skip-link"
     href="#main"
   >{{ t('a11y.skipToContent') }}</a>
-  <SiteHeader :alternates="[]" />
+  <SiteHeader />
   <main
     id="main"
     tabindex="-1"

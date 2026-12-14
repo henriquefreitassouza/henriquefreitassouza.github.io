@@ -28,6 +28,8 @@ Accessibility is not negotiable. When it conflicts with aesthetics, complexity o
 - `lang` is set on `<html>`, and also on any passage in another language (for example, post titles from another language in lists).
 - After client-side navigation, focus moves to `<main>` and the route announcer reads the new title.
 - No information depends on colour, shape, position or sound alone.
+- Main menu: on wide screens the links sit in the header. On small screens (below 48rem) they move into a menu opened by a real `<button>` with `aria-expanded` and `aria-controls`. It opens only on click, Enter or Space (never on hover), closes with Escape and returns focus to the button. Without JavaScript, the button is a link to the footer menu.
+- The language switcher is in the footer, under "Languages", in a smaller style than the main menu. The current language is plain bold text with `aria-current="true"` and the standard footer link underline.
 
 ## Rich media alternatives (three layers)
 
@@ -72,6 +74,15 @@ The [WebAIM Million](https://webaim.org/projects/million/) report lists the erro
 - Missing form labels.
 - Empty buttons.
 - A missing `lang` on the document.
+
+## Reference sites for future design
+
+Look at these sites before designing a new component or page type, and when in doubt about a pattern:
+
+- [Geri Reid](https://gerireid.com/): minimalistic and accessibility compliant.
+- [GOV.UK](https://www.gov.uk/): works well with large bodies of content. Its mega menu is the model for our small-screen menu.
+- [Lucide accessibility guide](https://lucide.dev/how-to/accessibility): how to label or hide the icons we use (see [Icons](information-design.md#icons)).
+- [Digital.gov](https://digital.gov/): content about accessibility. Its menu button and [USA.gov](https://www.usa.gov/) show the click-to-open menu used on small screens.
 
 ## Testing
 

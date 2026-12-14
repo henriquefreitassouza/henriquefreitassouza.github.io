@@ -33,7 +33,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       const link = page.locator(selector).first()
       await link.hover()
       // Tab until the link has keyboard focus (focus-visible only applies after a key press).
-      for (let i = 0; i < 12; i++) {
+      for (let i = 0; i < 40; i++) {
         await page.keyboard.press('Tab')
         if (await link.evaluate(element => element === document.activeElement)) break
       }
