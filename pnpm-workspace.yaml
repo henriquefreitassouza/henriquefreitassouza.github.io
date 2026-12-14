@@ -4,3 +4,11 @@ allowBuilds:
   sharp: true
   '@parcel/watcher': true
   vue-demi: true
+
+# Minimum patched versions for transitive dependencies with known advisories.
+overrides:
+  tar: '>=8.0.2'
+  ws: '>=8.23.0'
+  katex@<0.18.2: '>=0.18.2'
+  minimatch@<11.0.10: '>=11.0.10'
+  zod@<4.6.6: '>=4.6.6'
