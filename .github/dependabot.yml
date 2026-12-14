@@ -1,0 +1,27 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      # All security updates (any severity) arrive in a single pull request.
+      security-updates:
+        applies-to: security-updates
+        patterns:
+          - '*'
+      # All regular version updates arrive in a single pull request.
+      version-updates:
+        applies-to: version-updates
+        patterns:
+          - '*'
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns:
+          - '*'
