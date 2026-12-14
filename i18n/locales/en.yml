@@ -12,7 +12,6 @@ language:
 blog:
   latest: Latest posts
   allPosts: See all posts
-  otherLanguages: Posts in other languages
   empty: No posts yet.
   tag: "Posts tagged “{tag}”"
   tagDescription: "List of blog posts tagged “{tag}”."

@@ -36,7 +36,7 @@ Each role owns one set of principles. A change touching several areas needs a si
 ```bash
 nvm use                       # Node version from .nvmrc
 pnpm install                  # pnpm only, never npm or yarn
-pnpm dev                      # http://localhost:3000 (INCLUDE_DRAFTS=1 to show drafts)
+pnpm dev                      # http://localhost:3000 (the script sets INCLUDE_DRAFTS=1, so drafts are shown)
 pnpm lint                     # ESLint (with stylistic rules)
 pnpm typecheck                # vue-tsc, strict
 pnpm test                     # unit tests (Vitest)

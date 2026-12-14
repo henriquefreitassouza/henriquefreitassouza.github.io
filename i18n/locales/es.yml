@@ -12,7 +12,6 @@ language:
 blog:
   latest: Publicaciones recientes
   allPosts: Ver todas las publicaciones
-  otherLanguages: Publicaciones en otros idiomas
   empty: Todavía no hay publicaciones.
   tag: "Publicaciones con la etiqueta «{tag}»"
   tagDescription: "Lista de publicaciones del blog clasificadas con la etiqueta «{tag}»."

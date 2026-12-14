@@ -183,11 +183,7 @@ The language switcher, `hreflang` tags and sitemap then link the versions. A pag
 pnpm dev
 ```
 
-The site opens at http://localhost:3000. Drafts are hidden there too; to see them, run:
-
-```bash
-INCLUDE_DRAFTS=1 pnpm dev
-```
+The site opens at http://localhost:3000. The dev script sets `INCLUDE_DRAFTS=1` by default, so drafts are visible while you preview. The production build (`pnpm generate`) still hides them unless you set the variable yourself.
 
 Before opening a pull request, run:
 
