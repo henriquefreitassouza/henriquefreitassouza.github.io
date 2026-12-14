@@ -5,6 +5,16 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
+    ignore:
+      # typescript-eslint does not support TypeScript 7 yet, so lint fails.
+      # Revisit when typescript-eslint supports TypeScript >= 7.
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
+      # Type definitions must follow the Node version in .nvmrc (24).
+      - dependency-name: '@types/node'
+        update-types:
+          - version-update:semver-major
     groups:
       # All security updates (any severity) arrive in a single pull request.
       security-updates:
