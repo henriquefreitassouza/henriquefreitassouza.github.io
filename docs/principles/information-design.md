@@ -31,7 +31,7 @@ The `default` theme uses:
 ## Footer links
 
 - Links in the footer use the footer link colour with the standard link underline, and have the same hover, focus and active states as every other link (see `elements.css`).
-- The **current language** in the language switcher is not a link. It is shown in bold with the same underline as the other footer links, drawn on the text (no border or padding between the text and the line), and marked with `aria-current="true"`. The main menu's current page uses a thicker accent bar instead; the footer does not copy it.
+- The **current language** in the language switcher is not a link. It is shown in bold with the same underline as the other footer links, drawn on the text (no border or padding between the text and the line). It keeps the same 2px transparent border every link has, so its text lines up with the links above and below it. It is marked with `aria-current="true"`. The main menu's current page uses a thicker accent bar instead; the footer does not copy it.
 
 ## Layout and reading
 

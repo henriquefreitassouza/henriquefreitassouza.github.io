@@ -57,7 +57,7 @@ a.menu-toggle::after { content: none; }
 /* Language switcher: lives in the footer and takes its list (one language per line) and link formatting from
    .footer-columns. Only the current language, which is not a link, needs a rule so it lines up with the links:
    bold, with the same underline as the other footer links, drawn on the text so nothing sits between text and line. */
-.lang-switcher [aria-current] { display: inline-flex; align-items: center; min-height: var(--target-size); }
+.lang-switcher [aria-current] { display: inline-flex; align-items: center; min-height: var(--target-size); border: var(--border-width) solid transparent; } /* the same invisible border every link has (elements.css), so the text lines up */
 .lang-switcher [aria-current] strong { text-decoration: underline; text-decoration-thickness: 0.09em; text-underline-offset: 0.18em; }
 
 /* Icons (Lucide, inline SVG): sized to the text, drawn in the text colour. See docs/principles/information-design.md. */
