@@ -7,7 +7,7 @@
     "node": "24.16.0"
   },
   "scripts": {
-    "dev": "nuxt dev",
+    "dev": "INCLUDE_DRAFTS=1 nuxt dev",
     "generate": "nuxt generate",
     "preview": "python3 -I tests/e2e/pages_server.py .output/public 3000",
     "postinstall": "nuxt prepare",
