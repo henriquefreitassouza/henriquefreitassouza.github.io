@@ -53,7 +53,8 @@ Order note: on a post, the table of contents comes first in the HTML (a jump lis
 |---|---|
 | `app.vue`, `error.vue` | `skip-link` |
 | `SiteHeader` | `site-header`, `site-header__bar`, `site-brand`, `site-nav`, `nav-link`, `menu-toggle` (`aria-expanded`; the menu is `.site-nav[data-open]` below 48rem) |
-| `LanguageSwitcher` | `lang-switcher` |
+| `LanguageSwitcher` | `lang-switcher` (the current language is `[aria-current]` with a `strong` inside) |
+| Icons (Lucide, inline SVG) | `icon` |
 | `SiteBreadcrumbs` | `breadcrumbs` |
 | Home page | `hero` |
 | `PostList` | `post-list`, `post-card` (the title link is stretched over the card) |

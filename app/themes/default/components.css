@@ -57,8 +57,12 @@ a.menu-toggle::after { content: none; }
 /* Language switcher: a small row of links in the footer, deliberately quieter than the main menu. */
 .lang-switcher ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-2); font-size: var(--font-size-small); }
 .lang-switcher li { margin: 0; }
-.lang-switcher a, .lang-switcher [aria-current] { display: inline-flex; align-items: center; min-height: var(--target-size); padding-inline: 0.25rem; border-radius: var(--radius); }
-.lang-switcher [aria-current] { border-block-end: 0.1875rem solid currentColor; border-radius: 0; }
+.lang-switcher a, .lang-switcher [aria-current] { display: inline-flex; align-items: center; min-height: var(--target-size); padding-inline: 0.25rem; }
+/* The current language is not a link: bold, with the same underline as the other footer links, drawn on the text itself so it sits no further from it. */
+.lang-switcher [aria-current] strong { text-decoration: underline; text-decoration-thickness: 0.09em; text-underline-offset: 0.18em; }
+
+/* Icons (Lucide, inline SVG): sized to the text, drawn in the text colour. See docs/principles/information-design.md. */
+.icon { inline-size: 1.25em; block-size: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Hero: a large opening section on the home page. The accent bar grows once on load, only when motion is allowed. */
 .hero { padding-block: var(--space-4) var(--space-3); }
