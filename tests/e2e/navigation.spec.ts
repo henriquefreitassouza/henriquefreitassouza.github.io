@@ -130,3 +130,11 @@ test('the language switcher lives in the footer under "Idiomas"', async ({ page 
   await expect(footer.getByRole('navigation', { name: 'Idioma' })).toBeVisible()
   await expect(page.getByRole('banner').getByRole('navigation', { name: 'Idioma' })).toHaveCount(0)
 })
+
+test('each language serves its own RSS feed', async ({ request }) => {
+  for (const [code, word] of [['pt-BR', 'Pesquisas'], ['en', 'Research'], ['es', 'Investigaciones']] as const) {
+    const xml = await (await request.get(`/feed/${code}.xml`)).text()
+    expect(xml).toContain(`<language>${code}</language>`)
+    expect(xml).toContain(word)
+  }
+})

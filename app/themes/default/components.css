@@ -54,11 +54,10 @@ a.menu-toggle::after { content: none; }
 @media (min-width: 48rem) { .menu-toggle { display: none; } }
 @media (prefers-reduced-motion: no-preference) { .menu-toggle::after { transition: transform var(--motion-duration) var(--motion-easing); } }
 
-/* Language switcher: a small row of links in the footer, deliberately quieter than the main menu. */
-.lang-switcher ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-2); font-size: var(--font-size-small); }
-.lang-switcher li { margin: 0; }
-.lang-switcher a, .lang-switcher [aria-current] { display: inline-flex; align-items: center; min-height: var(--target-size); padding-inline: 0.25rem; }
-/* The current language is not a link: bold, with the same underline as the other footer links, drawn on the text itself so it sits no further from it. */
+/* Language switcher: lives in the footer and takes its list (one language per line) and link formatting from
+   .footer-columns. Only the current language, which is not a link, needs a rule so it lines up with the links:
+   bold, with the same underline as the other footer links, drawn on the text so nothing sits between text and line. */
+.lang-switcher [aria-current] { display: inline-flex; align-items: center; min-height: var(--target-size); }
 .lang-switcher [aria-current] strong { text-decoration: underline; text-decoration-thickness: 0.09em; text-underline-offset: 0.18em; }
 
 /* Icons (Lucide, inline SVG): sized to the text, drawn in the text colour. See docs/principles/information-design.md. */
